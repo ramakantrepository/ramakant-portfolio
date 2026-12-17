@@ -28,7 +28,7 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Build
-        run: npx ng build --configuration production --base-href "/${{ github.event.repository.name }}/"
+        run: node ./node_modules/@angular/cli/bin/ng.js build --configuration production --base-href "/ramakant-portfolio/"
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
