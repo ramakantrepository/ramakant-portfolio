@@ -1,15 +1,31 @@
-import { Component } from '@angular/core';
+import { Component,signal,effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
+
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './app.component.html'
+  templateUrl: './app.component.html',
+  styleUrl: '../styles.css'
 })
 export class AppComponent {
   menuOpen = false;
+   themes = ['blue', 'black', 'slate','light','dark'];
+  currentTheme = signal(0);
+constructor() { 
+  effect(() => {
+      const theme = this.themes[this.currentTheme()];
 
+      document.body.setAttribute('data-theme', theme);
+      localStorage.setItem('portfolio-theme', theme);
+    });
+  }
+   changeTheme(): void {
+    this.currentTheme.update(index =>
+      (index + 1) % this.themes.length
+    );
+  }
   readonly skills = [
     { group: 'Backend engineering', items: ['C#', 'ASP.NET Core', 'ASP.NET MVC', 'Web API', 'Entity Framework Core', 'WCF', 'Node.js'] },
     { group: 'Frontend', items: ['Angular', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3'] },

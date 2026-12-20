@@ -1,6 +1,6 @@
 <div class="site-shell">
   <header class="topbar">
-    <a class="brand" href="#home" (click)="closeMenu()"><span class="brand-mark">RK</span><span>Rama Kant<span class="brand-muted">.dev</span></span></a>
+    <a class="brand" href="https://ramakantrepository.github.io/ramakant-portfolio/" (click)="closeMenu()"><span class="brand-mark">RK</span><span>Rama Kant<span class="brand-muted">.dev</span></span></a>
     <button class="menu-toggle" type="button" aria-label="Toggle navigation" (click)="toggleMenu()">☰</button>
     <nav [class.open]="menuOpen" aria-label="Main navigation">
       <a href="#about" (click)="closeMenu()">About</a>
@@ -8,7 +8,10 @@
       <a href="#work" (click)="closeMenu()">Projects</a>
       <a href="#experience" (click)="closeMenu()">Experience</a>
       <a class="nav-contact" href="#contact" (click)="closeMenu()">Let's connect <span>↗</span></a>
-    </nav>    
+    </nav>  
+    <button class="theme-button" (click)="changeTheme()">
+  🎨 Change Portfolio Theme
+</button>  
     <a class="button button-quiet"
    href="https://github.com/ramakantrepository/ramakant-portfolio/blob/main/src/assets/RamaKantUpadhyay.pdf"
    download="RamaKantUpadhyay.pdf">
